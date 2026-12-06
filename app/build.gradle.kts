@@ -20,14 +20,15 @@ android {
     }
 
     buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-        }
+    release {
+        isMinifyEnabled = false
+        signingConfig = signingConfigs.getByName("debug") // 👈 این خط اجازه نصب را می‌دهد
+        proguardFiles(
+            getDefaultProguardFile("proguard-android-optimize.txt"),
+            "proguard-rules.pro"
+        )
     }
+}
     
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
