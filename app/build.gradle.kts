@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android) // 👈 حالا که نسخه در libs.versions.toml درست شد، این خط کار می‌کنه
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt.android)
@@ -8,12 +9,12 @@ plugins {
 
 android {
     namespace = "com.r1n1os.jetpackcomposetemplateopensource"
-    compileSdk = 36 // 👈 تغییر به 36
+    compileSdk = 34
 
     defaultConfig {
         applicationId = "com.r1n1os.jetpackcomposetemplateopensource"
         minSdk = 28
-        targetSdk = 36 // 👈 تغییر به 36
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
     }
@@ -33,10 +34,9 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     
-    kotlin {
-        compilerOptions {
-            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) 
-        }
+    // 👈 سینتکس استاندارد برای تعریف نسخه جاوا در کاتلین
+    kotlinOptions {
+        jvmTarget = "17"
     }
     
     buildFeatures {
