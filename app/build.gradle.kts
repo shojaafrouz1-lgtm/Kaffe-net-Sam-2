@@ -9,16 +9,14 @@ plugins {
 
 android {
     namespace = "com.r1n1os.jetpackcomposetemplateopensource"
-    compileSdk = 35 
+    compileSdk = 36 // 👈 تغییر به 36
 
     defaultConfig {
         applicationId = "com.r1n1os.jetpackcomposetemplateopensource"
         minSdk = 28
-        targetSdk = 35 
+        targetSdk = 36 // 👈 تغییر به 36
         versionCode = 1
         versionName = "1.0"
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -32,7 +30,6 @@ android {
     }
     
     compileOptions {
-        // 👈 اینجا علامت مساوی (=) اضافه شد
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -49,53 +46,26 @@ android {
 }
 
 dependencies {
-    /**
-     * Basic
-     * */
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.material3)
-    implementation(libs.androidx.material3.expressive)
-    /**
-     * Compose
-     * */
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
-    /**
-     * Navigation
-     * */
-    implementation(libs.fragment.navigation.ktx)
     implementation(libs.navigation.compose)
-    implementation(libs.kotlinx.serialization.json)
-    /**
-     * Hilt
-     * */
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
-    implementation(libs.hilt.agp)
     implementation(libs.hilt.navigation.compose)
-    /**
-     * Coroutines
-     * */
     implementation(libs.coroutines.core)
     implementation(libs.coroutines.android)
-    /**
-     * Retrofit
-     * */
     implementation(libs.retrofit)
     implementation(libs.gson)
-    /**
-     * Room Local Database
-     * */
     implementation(libs.room.runtime)
     ksp(libs.room.compiler)
     implementation(libs.room.ktx)
-    /**
-     * Test
-     * */
+    
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
