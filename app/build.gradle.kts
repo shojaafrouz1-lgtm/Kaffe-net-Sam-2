@@ -9,12 +9,12 @@ plugins {
 
 android {
     namespace = "com.r1n1os.jetpackcomposetemplateopensource"
-    compileSdk = 34 //   
+    compileSdk = 37 //   
 
     defaultConfig {
         applicationId = "com.r1n1os.jetpackcomposetemplateopensource"
         minSdk = 28
-        targetSdk = 34
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
     }
