@@ -9,14 +9,12 @@ plugins {
 
 android {
     namespace = "com.r1n1os.jetpackcomposetemplateopensource"
-    compileSdk = 37
-    buildToolsVersion = "36.1.0"
-    ndkVersion = "29.0.14206865"
+    compileSdk = 34 // 👈 از 37 به 34 تغییر کرد تا در گیت‌هاب راحت نصب شود
 
     defaultConfig {
         applicationId = "com.r1n1os.jetpackcomposetemplateopensource"
         minSdk = 28
-        targetSdk = 37
+        targetSdk = 34 // 👈 از 37 به 34 تغییر کرد
         versionCode = 1
         versionName = "1.0"
 
@@ -32,15 +30,19 @@ android {
             )
         }
     }
+    
     compileOptions {
-    sourceCompatibility JavaVersion.VERSION_17
-    targetCompatibility JavaVersion.VERSION_17
-}
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    
     kotlin {
         compilerOptions {
-            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
+            // 👈 از JVM_21 به JVM_17 تغییر کرد تا با جاوا هماهنگ باشد
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) 
         }
     }
+    
     buildFeatures {
         compose = true
     }
